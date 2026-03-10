@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { Trash2, Plus, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -79,7 +80,7 @@ export function InvoiceForm({
   invoiceNumber,
   savedDefaults,
 }: InvoiceFormProps) {
-  const { register, control, handleSubmit, watch } =
+  const { register, control, handleSubmit, watch, reset } =
     useForm<InvoiceData>({
       defaultValues: {
         invoiceNumber,
@@ -93,6 +94,20 @@ export function InvoiceForm({
         notes: savedDefaults.notes,
       },
     });
+
+  useEffect(() => {
+    reset({
+      invoiceNumber,
+      invoiceDate: today(),
+      dueDate: dueIn30(),
+      currency: savedDefaults.currency,
+      from: savedDefaults.from,
+      billTo: savedDefaults.billTo,
+      lineItems: savedDefaults.lineItems.length > 0 ? savedDefaults.lineItems : [{ ...emptyLine }],
+      bankDetails: savedDefaults.bankDetails,
+      notes: savedDefaults.notes,
+    });
+  }, [savedDefaults, reset, invoiceNumber]);
 
   const { fields, append, remove } = useFieldArray({
     control,
