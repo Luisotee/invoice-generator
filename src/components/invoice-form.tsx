@@ -136,9 +136,8 @@ export function InvoiceForm({
             </Label>
             <Input
               id="invoiceNumber"
-              value={invoiceNumber}
-              readOnly
-              className="h-10 opacity-70"
+              className="h-10"
+              {...register("invoiceNumber")}
             />
           </div>
           <div className="space-y-1.5">
